@@ -1,0 +1,382 @@
+
+<div class="questions-page">
+
+  <!-- QUESTIONS LIST -->
+  <ng-container *ngIf="!showForm && !selectedQuestion">
+
+    <div class="page-header">
+      <div>
+        <h1>Questions</h1>
+        <p>Questions from our team about payments, and a place to ask us yours.</p>
+      </div>
+
+      <button class="primary-btn" (click)="openNewQuestion()">
+        Ask us a question
+      </button>
+    </div>
+
+    <div class="content-card">
+
+      <div class="content-header">
+        <div>
+          <h2>Transaction questions</h2>
+          <p>Review transactions that need clarification from you.</p>
+        </div>
+      </div>
+
+      <div *ngIf="loading" class="pending-message">
+        Loading your questions...
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">
+        {{ errorMessage }}
+        <button class="view-btn" (click)="loadQuestions()">Try again</button>
+      </div>
+
+      <div class="table-wrapper" *ngIf="!loading">
+
+        <table class="questions-table">
+          <thead>
+            <tr>
+              <th>Transaction</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Answer</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let question of questions">
+
+              <ng-container *ngIf="question.questionType === 'TRANSACTION_QUESTION'">
+
+                <td>
+                  <strong>{{ question.transactionName }}</strong>
+                  <small>{{ question.accountName }}</small>
+                </td>
+
+                <td>
+                  {{ question.transactionDate | date:'MMM d' }}
+                </td>
+
+                <td>
+                  {{ question.amount | currency }}
+                </td>
+
+                <td>
+                  <span
+                    class="status"
+                    [ngClass]="question.rawStatus === 'NEEDS_CLIENT_ANSWER'
+                      ? 'waiting'
+                      : 'answered'">
+
+                    {{ question.rawStatus === 'NEEDS_CLIENT_ANSWER'
+                      ? 'Waiting for you'
+                      : 'Answered' }}
+
+                  </span>
+                </td>
+
+                <td>
+                  <button
+                    *ngIf="question.rawStatus === 'NEEDS_CLIENT_ANSWER'"
+                    class="primary-btn answer-btn"
+                    (click)="viewQuestion(question)">
+                    Answer
+                  </button>
+
+                  <span
+                    *ngIf="question.rawStatus !== 'NEEDS_CLIENT_ANSWER'"
+                    class="saved-answer">
+                    {{ question.selectedAnswer }}
+                  </span>
+                </td>
+
+              </ng-container>
+
+            </tr>
+
+            <tr *ngIf="!questions.some(q => q.questionType === 'TRANSACTION_QUESTION')">
+              <td colspan="5" class="table-empty">
+                No transaction questions at the moment.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+
+    <!-- Client messages -->
+    <div class="content-card client-messages-card">
+
+      <div class="content-header">
+        <div>
+          <h2>Your messages to the team</h2>
+          <p>Track messages you've sent to NettGuru.</p>
+        </div>
+      </div>
+
+      <div class="message-list">
+
+        <div
+          class="message-row"
+          *ngFor="let question of questions">
+
+          <ng-container *ngIf="question.questionType === 'CLIENT_MESSAGE'">
+
+            <div class="message-row-info">
+              <p>{{ question.message }}</p>
+
+              <small>
+                Sent {{ question.createdAt | date:'MMM d, y' }}
+              </small>
+            </div>
+
+            <div class="question-actions">
+              <span
+                class="status"
+                [ngClass]="question.rawStatus === 'RESPONDED'
+                  ? 'answered'
+                  : 'waiting'">
+                {{ question.rawStatus.replace('_', ' ') }}
+              </span>
+
+              <button
+                class="view-btn"
+                (click)="viewQuestion(question)">
+                View
+              </button>
+            </div>
+
+          </ng-container>
+
+        </div>
+
+        <p
+          class="table-empty"
+          *ngIf="!questions.some(q => q.questionType === 'CLIENT_MESSAGE')">
+          You haven't sent any messages yet.
+        </p>
+
+      </div>
+    </div>
+
+  </ng-container>
+
+  <!-- ASK US A QUESTION -->
+  <ng-container *ngIf="showForm">
+
+    <div class="page-header">
+      <div>
+        <h1>Ask us a question</h1>
+        <p>Send a short message to the NettGuru team.</p>
+      </div>
+    </div>
+
+    <div class="content-card form-card">
+
+      <h2>Ask us a question</h2>
+
+      <form (ngSubmit)="submitQuestion()">
+
+        <label>Your question</label>
+
+        <input
+          type="text"
+          name="message"
+          [(ngModel)]="message"
+          placeholder="Type your question..."
+          maxlength="1000"
+          required
+        />
+
+        <small class="character-count">
+          {{ message.length }} / 1000 characters
+        </small>
+
+        <p class="error-message" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="primary-btn"
+            [disabled]="!message.trim() || submitting">
+            {{ submitting ? 'Sending...' : 'Send question' }}
+          </button>
+
+          <button
+            type="button"
+            class="secondary-btn"
+            (click)="cancelForm()">
+            Cancel
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </ng-container>
+
+  <!-- ANSWER A TRANSACTION QUESTION -->
+  <ng-container *ngIf="selectedQuestion">
+
+    <div class="page-header">
+      <div>
+        <h1>Questions</h1>
+        <p>Questions from your accounting team about a transaction.</p>
+      </div>
+    </div>
+
+    <div
+      class="content-card answer-card"
+      [class.dashboard-selected-question]="highlightedQuestionId === selectedQuestion.id">
+
+      <div
+        class="dashboard-question-notice"
+        *ngIf="highlightedQuestionId === selectedQuestion.id">
+        Opened from your Dashboard — this is the question that needs your attention.
+      </div>
+
+      <div class="breadcrumb">
+        <span (click)="closeDetails()">Questions</span>
+        <span>›</span>
+        <span>{{ selectedQuestion.transactionName || 'Message details' }}</span>
+      </div>
+
+      <h2>
+        {{ selectedQuestion.questionType === 'TRANSACTION_QUESTION'
+          ? selectedQuestion.message
+          : 'Your message to the team' }}
+      </h2>
+
+      <p
+        class="transaction-description"
+        *ngIf="selectedQuestion.questionType === 'TRANSACTION_QUESTION'">
+
+        {{ selectedQuestion.transactionName }}
+        · {{ selectedQuestion.amount | currency }}
+        · {{ selectedQuestion.transactionDate | date:'MMM d' }}
+        · {{ selectedQuestion.accountName }}
+
+      </p>
+
+      <div
+        *ngIf="
+          selectedQuestion.questionType === 'TRANSACTION_QUESTION' &&
+          selectedQuestion.rawStatus === 'NEEDS_CLIENT_ANSWER'
+        ">
+
+        <form (ngSubmit)="submitAnswer()">
+
+          <div class="answer-options">
+
+            <label
+              class="answer-option"
+              *ngFor="let option of answerOptions"
+              [class.selected]="selectedAnswer === option">
+
+              <input
+                type="radio"
+                name="selectedAnswer"
+                [value]="option"
+                [(ngModel)]="selectedAnswer"
+                required
+              />
+
+              <span>{{ option }}</span>
+
+            </label>
+
+          </div>
+
+          <label class="note-label">Anything to add? (optional)</label>
+
+          <textarea
+            name="additionalDetails"
+            [(ngModel)]="additionalDetails"
+            placeholder="Add any additional details..."
+            maxlength="1000"
+            rows="2">
+          </textarea>
+
+          <small class="character-count">
+            {{ additionalDetails.length }} / 1000 characters
+          </small>
+
+          <p class="error-message" *ngIf="errorMessage">
+            {{ errorMessage }}
+          </p>
+
+          <button
+            type="submit"
+            class="primary-btn send-answer-btn"
+            [disabled]="!selectedAnswer || submitting">
+            {{ submitting ? 'Sending...' : 'Send answer' }}
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- Previously answered transaction -->
+      <div
+        class="submitted-answer"
+        *ngIf="
+          selectedQuestion.questionType === 'TRANSACTION_QUESTION' &&
+          selectedQuestion.rawStatus !== 'NEEDS_CLIENT_ANSWER'
+        ">
+
+        <span class="status answered">Answered</span>
+
+        <h3>Your answer</h3>
+        <p>{{ selectedQuestion.selectedAnswer }}</p>
+
+        <small *ngIf="selectedQuestion.additionalDetails">
+          {{ selectedQuestion.additionalDetails }}
+        </small>
+
+      </div>
+
+      <!-- Client message details -->
+      <div *ngIf="selectedQuestion.questionType === 'CLIENT_MESSAGE'">
+
+        <div class="message-box">
+          <strong>Your message</strong>
+          <p>{{ selectedQuestion.message }}</p>
+        </div>
+
+        <div class="message-box response-box" *ngIf="selectedQuestion.teamResponse">
+          <strong>Response from the NettGuru team</strong>
+          <p>{{ selectedQuestion.teamResponse }}</p>
+
+          <small *ngIf="selectedQuestion.respondedAt">
+            {{ selectedQuestion.respondedAt | date:'MMM d, y, h:mm a' }}
+          </small>
+        </div>
+
+        <div class="pending-message" *ngIf="!selectedQuestion.teamResponse">
+          Your message has been received. A team member will respond.
+        </div>
+
+      </div>
+
+      <div class="form-actions">
+        <button
+          class="secondary-btn"
+          (click)="closeDetails()">
+          Back to questions
+        </button>
+      </div>
+
+    </div>
+
+  </ng-container>
+
+</div>

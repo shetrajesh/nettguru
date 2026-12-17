@@ -1,0 +1,360 @@
+
+<div class="dashboard-page">
+
+  <!-- Dashboard Header -->
+  <header class="dashboard-header">
+    <div class="page-heading">
+      <h1>Welcome back, {{ clientName }}!</h1>
+      <p>Here's an overview of your account and recent activity.</p>
+    </div>
+  </header>
+
+  <!-- Dashboard Grid -->
+  <div class="dashboard-grid">
+
+    <!-- LEFT COLUMN -->
+    <div class="dashboard-column">
+
+      <!-- Monthly Progress -->
+      <section class="dashboard-card progress-card">
+
+        <div class="section-heading">
+          <div>
+            <h2>Monthly Progress</h2>
+            <p>{{ reportingMonth }}</p>
+          </div>
+        </div>
+
+        <div class="progress-content">
+
+          <div class="progress-tracker">
+
+            <div class="progress-line">
+              <div
+                class="progress-line-fill"
+                [style.width.%]="progressPercent">
+              </div>
+            </div>
+
+            <div
+              class="progress-step"
+              *ngFor="let step of progressSteps; let i = index"
+              [class.completed]="i < currentProgressStep"
+              [class.current]="i === currentProgressStep">
+
+              <div class="progress-dot"></div>
+
+              <span class="step-label">{{ step }}</span>
+
+            </div>
+
+          </div>
+
+          <p class="progress-message">
+            {{ progressMessage }}
+          </p>
+
+          <div class="progress-error" *ngIf="documentLoadError">
+            {{ documentLoadError }}
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Recent Uploads -->
+      <section class="dashboard-card uploads-card">
+
+        <div class="section-heading">
+          <div>
+            <h2>Recent Uploads</h2>
+            <p>Your recently uploaded documents</p>
+          </div>
+
+          <a routerLink="/client/documents" class="action-button secondary">
+            View all
+          </a>
+        </div>
+
+        <div class="upload-table" *ngIf="uploadedDocuments.length > 0">
+
+          <div
+            class="upload-row"
+            *ngFor="let document of uploadedDocuments.slice(0, 5)">
+
+            <span>{{ document.originalFilename }}</span>
+
+            <span class="status"
+              [ngClass]="{
+                'reviewed': document.status === 'APPROVED',
+                'received': document.status === 'PENDING',
+                'reviewing': document.status === 'IN_REVIEW',
+                'attention': document.status === 'REJECTED'
+              }">
+              {{ formatDocumentStatus(document.status) }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div
+          class="empty-state"
+          *ngIf="uploadedDocuments.length === 0 && !documentLoadError">
+
+          <p>No documents uploaded yet.</p>
+          <span>Your uploaded documents will appear here.</span>
+
+          <a routerLink="/client/upload" class="action-button secondary">
+            Upload documents
+          </a>
+
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="dashboard-column">
+
+      <!-- Needs Your Attention -->
+      <section class="dashboard-card attention-card">
+
+        <div class="section-heading">
+          <div>
+            <h2>Needs Your Attention</h2>
+            <p>Items that require your action</p>
+          </div>
+
+          <span
+            class="attention-count"
+            *ngIf="pendingRequests.length + pendingQuestions.length > 0">
+            {{ pendingRequests.length + pendingQuestions.length }}
+          </span>
+        </div>
+
+        <!-- Loading Errors -->
+        <div class="progress-error"
+          *ngIf="requestLoadError || questionLoadError">
+
+          <p *ngIf="requestLoadError">{{ requestLoadError }}</p>
+          <p *ngIf="questionLoadError">{{ questionLoadError }}</p>
+
+        </div>
+
+        <!-- Pending Requests -->
+        <div class="attention-list">
+
+          <div *ngIf="pendingRequests.length > 0">
+
+            <div class="section-heading">
+              <h2>Pending Requests</h2>
+              <a routerLink="/client/requests" class="action-button secondary">
+                View all
+              </a>
+            </div>
+
+            <article
+              class="attention-item clickable-item"
+              *ngFor="let request of pendingRequests"
+              (click)="openRequest(request)"
+              tabindex="0"
+              role="button"
+              (keydown.enter)="openRequest(request)"
+              (keydown.space)="openRequest(request); $event.preventDefault()">
+
+              <div class="attention-icon request-icon">
+                📄
+              </div>
+
+              <div class="attention-item-content">
+
+                <strong>{{ request.title }}</strong>
+
+                <p *ngIf="request.description">
+                  {{ request.description }}
+                </p>
+
+                <div class="correction-note" *ngIf="request.reviewNote">
+                  <strong>Review note:</strong>
+                  {{ request.reviewNote }}
+                </div>
+
+                <small *ngIf="request.dueDate">
+                  Due: {{ request.dueDate | date:'mediumDate' }}
+                </small>
+
+                <small>
+                  Open request →
+                </small>
+
+              </div>
+
+              <span class="status attention">
+                Action required
+              </span>
+
+            </article>
+
+          </div>
+
+          <!-- Pending Questions -->
+          <div *ngIf="pendingQuestions.length > 0">
+
+            <div class="section-heading">
+              <h2>Pending Questions</h2>
+              <a routerLink="/client/questions" class="action-button secondary">
+                View all
+              </a>
+            </div>
+
+            <article
+              class="attention-item clickable-item"
+              *ngFor="let question of pendingQuestions"
+              (click)="openQuestion(question)"
+              tabindex="0"
+              role="button"
+              (keydown.enter)="openQuestion(question)"
+              (keydown.space)="openQuestion(question); $event.preventDefault()">
+
+              <div class="attention-icon question-icon">
+                ?
+              </div>
+
+              <div class="attention-item-content">
+
+                <strong>
+                  {{ question.transactionName || 'Transaction question' }}
+                </strong>
+
+                <p>{{ question.questionText }}</p>
+
+                <p *ngIf="question.accountName">
+                  Account: {{ question.accountName }}
+                </p>
+
+                <p *ngIf="question.amount">
+                  Amount: {{ question.amount | currency:'INR' }}
+                </p>
+
+                <small *ngIf="question.createdAt">
+                  {{ question.createdAt | date:'mediumDate' }}
+                </small>
+
+                <small>
+                  Answer question →
+                </small>
+
+              </div>
+
+              <span class="status reviewing">
+                Awaiting answer
+              </span>
+
+            </article>
+
+          </div>
+
+        </div>
+
+        <!-- Empty State -->
+        <div
+          class="empty-state"
+          *ngIf="
+            pendingRequests.length === 0 &&
+            pendingQuestions.length === 0 &&
+            !requestLoadError &&
+            !questionLoadError
+          ">
+
+          <p>You're all caught up!</p>
+          <span>You don't have any pending requests or questions.</span>
+
+        </div>
+
+      </section>
+
+      <!-- Latest Reports -->
+      <section class="dashboard-card report-card">
+
+        <div class="section-heading">
+          <div>
+            <h2>Latest Reports</h2>
+            <p>Your recently published reports</p>
+          </div>
+
+          <a routerLink="/client/reports" class="action-button secondary">
+            View all
+          </a>
+        </div>
+
+        <!-- Report Loading Error -->
+        <div class="progress-error" *ngIf="reportLoadError">
+          {{ reportLoadError }}
+        </div>
+
+        <!-- Reports List -->
+        <div class="report-list" *ngIf="latestReports.length > 0">
+
+          <button
+            type="button"
+            class="report-item"
+            *ngFor="let report of latestReports"
+            (click)="openReport(report)"
+            [attr.aria-label]="'Open report ' + report.reportName">
+
+            <div class="report-file-icon">
+              PDF
+            </div>
+
+            <div class="report-item-content">
+
+              <strong>{{ report.reportName }}</strong>
+
+              <span class="report-month" *ngIf="report.reportingMonth">
+                {{ report.reportingMonth }}
+              </span>
+
+              <span class="report-description" *ngIf="report.description">
+                {{ report.description }}
+              </span>
+
+              <span class="report-ready-date" *ngIf="report.readyAt">
+                Ready on {{ report.readyAt | date:'mediumDate' }}
+              </span>
+
+            </div>
+
+            <div class="report-item-action">
+
+              <span class="status reviewed">
+                Ready
+              </span>
+
+              <span class="external-link-icon">
+                ↗
+              </span>
+
+            </div>
+
+          </button>
+
+        </div>
+
+        <!-- Empty State -->
+        <div
+          class="empty-state"
+          *ngIf="latestReports.length === 0 && !reportLoadError">
+
+          <p>No reports available yet.</p>
+          <span>Your reports will appear here once they are ready.</span>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </div>
+
+</div>

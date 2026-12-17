@@ -1,0 +1,415 @@
+
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  color: #17243a;
+}
+
+.remembered-devices-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 28px 32px;
+  background: #f4f5f9;
+  box-sizing: border-box;
+}
+
+.page-heading {
+  max-width: 1050px;
+  margin: 0 auto 24px;
+}
+
+.back-button {
+  display: block;
+  margin-bottom: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #13866f;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.back-button:hover {
+  color: #086b58;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #159b83;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+}
+
+.heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.page-heading h1 {
+  margin: 0;
+  color: #14233b;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.page-heading p {
+  max-width: 600px;
+  margin: 8px 0 0;
+  color: #68758a;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Forget all button */
+
+.forget-all-button {
+  min-height: 38px;
+  padding: 9px 16px;
+  flex-shrink: 0;
+  border: 1px solid #f0caca;
+  border-radius: 7px;
+  background: #fff5f5;
+  color: #c04444;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.forget-all-button:hover:not(:disabled) {
+  background: #fdeaea;
+  border-color: #e8aaaa;
+}
+
+.forget-all-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Information card */
+
+.information-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  max-width: 1050px;
+  margin: 0 auto 22px;
+  padding: 17px 19px;
+  border: 1px solid #cfe9e0;
+  border-radius: 9px;
+  background: #effaf6;
+}
+
+.info-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #d5f1e7;
+  color: #13866f;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.information-card strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #236653;
+  font-size: 13px;
+}
+
+.information-card p {
+  margin: 0;
+  color: #52776b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* Messages */
+
+.message {
+  max-width: 1050px;
+  margin: 0 auto 16px;
+  padding: 12px 15px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.success-message {
+  background: #e5f7ef;
+  color: #167653;
+}
+
+.error-message {
+  background: #fff0f0;
+  color: #b42318;
+}
+
+.error-message button {
+  margin-left: 10px;
+  border: none;
+  background: transparent;
+  color: #b42318;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Loading */
+
+.loading-state {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 35px 20px;
+  border: 1px solid #e2e7ee;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #68758a;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* Empty state */
+
+.empty-state {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 55px 20px;
+  border: 1px solid #e2e7ee;
+  border-radius: 10px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 55px;
+  height: 55px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #eff5f7;
+  color: #648092;
+  font-size: 25px;
+}
+
+.empty-state h2 {
+  margin: 0 0 8px;
+  color: #253247;
+  font-size: 17px;
+}
+
+.empty-state p {
+  margin: 0 auto 20px;
+  max-width: 400px;
+  color: #8993a3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.back-secondary-button {
+  padding: 9px 16px;
+  border: 1px solid #b9e6da;
+  border-radius: 7px;
+  background: #effaf6;
+  color: #13866f;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Device section */
+
+.devices-section {
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.devices-section-heading {
+  margin-bottom: 13px;
+}
+
+.devices-section-heading h2 {
+  margin: 0;
+  color: #253247;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.devices-section-heading p {
+  margin: 5px 0 0;
+  color: #8993a3;
+  font-size: 12px;
+}
+
+/* Device cards */
+
+.device-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.device-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 19px;
+  border: 1px solid #e2e7ee;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(20, 35, 59, 0.025);
+}
+
+.device-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #effaf6;
+  color: #159b83;
+  font-size: 22px;
+}
+
+.device-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.device-details h3 {
+  margin: 0 0 5px;
+  color: #253247;
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.device-platform {
+  margin: 0 0 10px;
+  color: #526782;
+  font-size: 12px;
+}
+
+.device-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 17px;
+}
+
+.device-dates span {
+  color: #8993a3;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Device actions */
+
+.device-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.trusted-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #dcf5ed;
+  color: #148b75;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.revoke-button {
+  min-width: 76px;
+  min-height: 33px;
+  padding: 7px 12px;
+  border: 1px solid #f0caca;
+  border-radius: 7px;
+  background: #fff5f5;
+  color: #c04444;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.revoke-button:hover:not(:disabled) {
+  background: #fdeaea;
+  border-color: #e8aaaa;
+}
+
+.revoke-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .remembered-devices-page {
+    padding: 22px 16px;
+  }
+
+  .page-heading h1 {
+    font-size: 25px;
+  }
+
+  .heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .forget-all-button {
+    align-self: flex-start;
+  }
+
+  .device-card {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 480px) {
+  .device-card {
+    flex-wrap: wrap;
+    padding: 15px;
+  }
+
+  .device-details {
+    width: calc(100% - 63px);
+  }
+
+  .device-actions {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 12px;
+    border-top: 1px solid #edf0f4;
+  }
+
+  .device-dates {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .information-card {
+    padding: 14px;
+  }
+}

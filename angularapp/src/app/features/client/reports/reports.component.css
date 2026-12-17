@@ -1,0 +1,273 @@
+
+:host {
+  display: block;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #172033;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.reports-page {
+  min-height: 100%;
+  padding: 28px 25px;
+  background: #f3f4f8;
+}
+
+/* Page heading */
+
+.page-heading {
+  margin-bottom: 24px;
+}
+
+.page-heading h1 {
+  margin: 0 0 5px;
+  color: #101c30;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #778195;
+  font-size: 12px;
+}
+
+/* Reports table */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e0e4eb;
+  border-radius: 10px;
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #fff;
+}
+
+th {
+  padding: 14px 16px;
+  border-bottom: 1px solid #e7eaf0;
+  color: #8993a3;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #edf0f4;
+  color: #303b4c;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background: #fafbfd;
+}
+
+/* Report file information */
+
+.report-name {
+  min-width: 220px;
+}
+
+.report-file {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.report-file strong {
+  display: block;
+  color: #202b3d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.report-file small {
+  display: block;
+  margin-top: 4px;
+  color: #8993a3;
+  font-size: 9px;
+}
+
+.pdf-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  background: #fce9e8;
+  color: #c34b48;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+/* Expiry information */
+
+.expiry-message {
+  display: inline-flex;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e2f4ed;
+  color: #278568;
+  font-size: 9px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.expiry-message.expiring-soon {
+  background: #fff0dc;
+  color: #a76b16;
+}
+
+/* Actions */
+
+.action-cell {
+  text-align: center;
+}
+
+.text-button {
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  color: #657187;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.text-button:hover {
+  color: #159b91;
+  text-decoration: underline;
+}
+
+.text-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.download-button {
+  color: #159b91;
+  font-weight: 600;
+}
+
+/* Loading and error messages */
+
+.message {
+  margin-bottom: 15px;
+  padding: 18px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.loading-message {
+  background: #fff;
+  color: #718096;
+}
+
+.error-message {
+  border: 1px solid #f1d2d0;
+  background: #fff3f2;
+  color: #b9423e;
+}
+
+.error-message button {
+  margin-left: 10px;
+  border: none;
+  background: transparent;
+  color: #a9322e;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Empty state */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  padding: 30px 15px;
+  border: 1px solid #e0e4eb;
+  border-radius: 10px;
+  background: #fff;
+  text-align: center;
+}
+
+.empty-icon {
+  margin-bottom: 12px;
+  font-size: 32px;
+}
+
+.empty-state h3 {
+  margin: 0 0 7px;
+  color: #263348;
+  font-size: 15px;
+}
+
+.empty-state p {
+  max-width: 390px;
+  margin: 0 0 18px;
+  color: #8792a3;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.questions-button {
+  padding: 9px 16px;
+  border: 1px solid #159b91;
+  border-radius: 6px;
+  background: #159b91;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.questions-button:hover {
+  background: #117f77;
+}
+
+/* Responsive layout */
+
+@media (max-width: 768px) {
+  .reports-page {
+    padding: 20px 15px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 450px) {
+  .page-heading h1 {
+    font-size: 20px;
+  }
+}

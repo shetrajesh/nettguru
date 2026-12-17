@@ -27,44 +27,15 @@
   max-width: 1310px;
   min-height: 116px;
   margin: 0 auto;
-  padding: 20px 20px;
+  padding: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  color: #fff;
-  text-decoration: none;
-}
-
-.brand-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 57px;
-  height: 57px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #5dd4b4 0 50%, #294b80 50% 100%);
-  color: #0e1726;
-  font-size: 43px;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.brand-name {
-  color: #fff;
-  font-size: 36px;
-  font-weight: 700;
-  letter-spacing: -1.4px;
-}
-
-.brand-name span {
-  color: #59d3b2;
+app-portal-brand {
+  display: inline-block;
 }
 
 .back-home {
@@ -91,7 +62,7 @@
 .login-card {
   width: 100%;
   max-width: 566px;
-  padding: 50px 52px 28px;
+  padding: 50px 52px 32px;
   background: #fff;
   border: 1px solid #d5dee8;
   border-radius: 24px 24px 0 0;
@@ -114,7 +85,7 @@
   line-height: 1.5;
 }
 
-/* Form */
+/* Forms */
 .form-group {
   margin-bottom: 26px;
 }
@@ -151,7 +122,7 @@
   border-color: #d64545;
 }
 
-/* Password Show/Hide */
+/* Password show/hide */
 .password-wrapper {
   position: relative;
 }
@@ -179,12 +150,63 @@
   color: #006b57;
 }
 
-/* Sign in button */
+/* Remember device */
+.remember-device-option {
+  margin: 8px 0 22px;
+  padding: 15px 16px;
+  border: 1px solid #d5dee8;
+  border-radius: 12px;
+  background: #f8fafb;
+}
+
+.remember-device-option label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.remember-device-option input[type="checkbox"] {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  accent-color: #00866e;
+  cursor: pointer;
+}
+
+.remember-device-option span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.remember-device-option strong {
+  color: #101828;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.remember-device-option small {
+  color: #526782;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.remember-device-option:focus-within {
+  border-color: #36b99a;
+  box-shadow: 0 0 0 3px rgba(89, 211, 178, 0.12);
+}
+
+/* Primary button */
 .sign-in-button {
   display: block;
+  position: relative;
+  clear: both;
   width: 100%;
   min-height: 66px;
-  margin-top: 23px;
+  margin: 23px 0 0;
   padding: 15px 20px;
   border: none;
   border-radius: 13px;
@@ -193,6 +215,7 @@
   font-family: inherit;
   font-size: 20px;
   font-weight: 700;
+  text-align: center;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.1s ease;
 }
@@ -210,9 +233,13 @@
   cursor: not-allowed;
 }
 
-/* Forgot password and secondary links */
+/* Secondary links */
 .text-link {
   display: block;
+  position: relative;
+  clear: both;
+  width: fit-content;
+  max-width: 100%;
   padding: 0;
   border: none;
   background: transparent;
@@ -220,6 +247,8 @@
   font-family: inherit;
   font-size: 16px;
   font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -228,20 +257,70 @@
   margin: 32px auto 38px;
 }
 
+.back-login-link {
+  margin: 22px auto 10px;
+}
+
 .text-link:hover {
   color: #006b57;
 }
 
+.text-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Error messages */
 .error {
   margin: -8px 0 12px;
   color: #c62828;
   font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.otp-message {
+  margin: -8px 0 16px;
+  color: #526782;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* Success message */
+.success-message {
+  margin: 0 0 22px;
+  padding: 13px 15px;
+  border: 1px solid #a8dfcb;
+  border-radius: 10px;
+  background: #effaf5;
+  color: #08744f;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* OTP inputs */
+#login-otp,
+#reset-otp {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 8px;
+}
+
+/* Password hint */
+.password-hint {
+  margin: -12px 0 18px;
+  color: #526782;
+  font-size: 13px;
   line-height: 1.5;
 }
 
 /* Support details */
 .support-info {
   padding-top: 25px;
+  margin-top: 24px;
   border-top: 1px solid #d5dee8;
   text-align: center;
 }
@@ -270,20 +349,6 @@
     padding: 14px 18px;
   }
 
-  .brand {
-    gap: 10px;
-  }
-
-  .brand-logo {
-    width: 42px;
-    height: 42px;
-    font-size: 32px;
-  }
-
-  .brand-name {
-    font-size: 26px;
-  }
-
   .back-home {
     font-size: 13px;
   }
@@ -295,7 +360,7 @@
 
   .login-card {
     max-width: 500px;
-    padding: 32px 24px 24px;
+    padding: 32px 24px 28px;
     border-radius: 18px;
   }
 
@@ -320,6 +385,12 @@
   .support-info p {
     font-size: 14px;
   }
+
+  #login-otp,
+  #reset-otp {
+    font-size: 22px;
+    letter-spacing: 6px;
+  }
 }
 
 @media (max-width: 380px) {
@@ -334,6 +405,10 @@
   }
 
   .login-card {
-    padding: 28px 18px 22px;
+    padding: 28px 18px 24px;
+  }
+
+  .remember-device-option {
+    padding: 13px 12px;
   }
 }

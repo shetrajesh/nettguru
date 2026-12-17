@@ -1,0 +1,140 @@
+
+<div class="documents-page">
+
+  <div class="page-heading">
+    <h1>My documents</h1>
+    <p>Everything you have sent us.</p>
+  </div>
+
+  <div class="message error-message" role="alert"
+       *ngIf="documentActionMessage">
+    {{ documentActionMessage }}
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+
+    <select [(ngModel)]="selectedType">
+      <option value="ALL">All types</option>
+      <option value="Bank Statement">Bank Statement</option>
+      <option value="Sales Report">Sales Report</option>
+      <option value="Purchase Report">Purchase Report</option>
+      <option value="Payroll">Payroll</option>
+      <option value="Tax Document">Tax Document</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <select [(ngModel)]="selectedMonth">
+      <option value="ALL">All months</option>
+      <option *ngFor="let month of availableMonths" [value]="month">
+        {{ formatMonth(month) }}
+      </option>
+    </select>
+
+  </div>
+
+  <!-- Error -->
+  <div class="message error-message" *ngIf="!isLoading && errorMessage">
+    {{ errorMessage }}
+    <button type="button" (click)="loadDocuments()">Try again</button>
+  </div>
+
+  <!-- Documents table -->
+  <div class="table-container"
+       *ngIf="!errorMessage && (isLoading || filteredDocuments.length > 0)"
+       [attr.aria-busy]="isLoading">
+
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Type</th>
+          <th>Month</th>
+          <th>Sent</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngIf="isLoading">
+          <td colspan="6" class="loading-message" role="status">
+            Loading your documents...
+          </td>
+        </tr>
+
+        <tr *ngFor="let document of filteredDocuments">
+
+          <td class="file-name">
+            {{ document.originalFilename }}
+          </td>
+
+          <td>{{ document.documentType }}</td>
+
+          <td>{{ formatMonth(document.reportingMonth) }}</td>
+
+          <td>{{ formatDate(document.uploadedAt) }}</td>
+
+          <td>
+            <span class="status"
+                  [ngClass]="document.status.toLowerCase()">
+              {{ getStatusLabel(document.status) }}
+            </span>
+          </td>
+
+          <td class="action-cell">
+
+            <button
+              type="button"
+              class="text-button"
+              (click)="viewDocument(document)">
+              View
+            </button>
+
+            <button
+              type="button"
+              class="text-button"
+              (click)="downloadDocument(document)"
+              [disabled]="downloadingDocumentId !== null">
+              {{ downloadingDocumentId === document.documentId
+                  ? 'Downloading...'
+                  : 'Download' }}
+            </button>
+
+            <button
+              *ngIf="document.status === 'REJECTED'"
+              type="button"
+              class="text-button"
+              [title]="document.rejectionReason || 'No rejection reason provided'">
+              See why
+            </button>
+
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state"
+       *ngIf="!isLoading && !errorMessage && filteredDocuments.length === 0">
+
+    <div class="empty-icon">📄</div>
+
+    <h3>No documents found</h3>
+
+    <p>
+      You haven't uploaded any documents matching these filters.
+    </p>
+
+    <button type="button"
+            class="reset-button"
+            (click)="selectedType = 'ALL'; selectedMonth = 'ALL'">
+      Clear filters
+    </button>
+
+  </div>
+
+</div>

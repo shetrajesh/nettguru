@@ -1,0 +1,627 @@
+
+/* =========================================
+   REQUESTS PAGE
+========================================= */
+
+.requests-page {
+  padding: 30px;
+  min-height: 100%;
+  background: #f3f4f8;
+  color: #172033;
+}
+
+.page-heading {
+  margin-bottom: 22px;
+}
+
+.page-heading h1 {
+  margin: 0 0 5px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #172033;
+}
+
+.page-heading p {
+  margin: 0;
+  color: #778194;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.page-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  border: 1px solid #bce8d5;
+  border-radius: 8px;
+  background: #eaf8f1;
+  color: #237a55;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.page-success span {
+  font-size: 17px;
+}
+
+.page-success button {
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  color: #237a55;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+
+/* =========================================
+   REQUESTS TABLE
+========================================= */
+
+.requests-table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #e2e6ed;
+  border-radius: 11px;
+  padding: 12px;
+}
+
+.requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.requests-table thead th {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e8ebf0;
+  color: #8993a3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+}
+
+.requests-table tbody td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #edf0f4;
+  font-size: 12px;
+  color: #596477;
+  white-space: nowrap;
+}
+
+.requests-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.request-title {
+  color: #202b3d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.request-description {
+  margin-top: 4px;
+  color: #7f8999;
+  font-size: 11px;
+  white-space: normal;
+  max-width: 350px;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   TABLE MESSAGES
+========================================= */
+
+.table-message {
+  padding: 30px !important;
+  text-align: center;
+  color: #8993a3;
+  font-size: 13px !important;
+}
+
+.error-message {
+  color: #d65c5c;
+}
+
+
+/* =========================================
+   REQUEST STATUS
+========================================= */
+
+.request-status {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.request-status.open {
+  background: #fff1cf;
+  color: #9a6b12;
+}
+
+.request-status.overdue {
+  background: #ffedc2;
+  color: #9b6410;
+}
+
+.request-status.submitted {
+  background: #e4eaff;
+  color: #4965b5;
+}
+
+.request-status.done {
+  background: #ddf3e9;
+  color: #27845f;
+}
+
+
+/* =========================================
+   SEND BUTTON
+========================================= */
+
+.send-button {
+  border: none;
+  border-radius: 7px;
+  padding: 8px 13px;
+  background: #55cda9;
+  color: #073d32;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.send-button:hover {
+  background: #3dbd98;
+}
+
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 24, 42, 0.55);
+}
+
+
+/* =========================================
+   SUBMISSION MODAL
+========================================= */
+
+.submission-modal {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 25px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+}
+
+
+/* =========================================
+   MODAL HEADER
+========================================= */
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.modal-header h2 {
+  margin: 0 0 6px;
+  color: #172033;
+  font-size: 21px;
+}
+
+.modal-header p {
+  margin: 0;
+  color: #778194;
+  font-size: 13px;
+}
+
+.close-button {
+  border: none;
+  background: transparent;
+  color: #778194;
+  font-size: 27px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.close-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   REQUEST INFORMATION
+========================================= */
+
+.request-info {
+  padding: 16px;
+  margin-bottom: 22px;
+  border: 1px solid #e5eaf0;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.request-info label,
+.section-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #8993a3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.request-info h3 {
+  margin: 0 0 6px;
+  color: #202b3d;
+  font-size: 15px;
+}
+
+.request-info p {
+  margin: 0 0 8px;
+  color: #778194;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.request-info > span {
+  color: #27845f;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.review-note {
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #fff6e5;
+  color: #8a641c;
+}
+
+.review-note strong {
+  font-size: 11px;
+}
+
+.review-note p {
+  margin: 5px 0 0;
+  color: #765a25;
+  font-size: 12px;
+}
+
+
+/* =========================================
+   FILE UPLOAD SECTION
+========================================= */
+
+.upload-section {
+  margin-bottom: 20px;
+}
+
+.file-upload-area {
+  min-height: 135px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px dashed #b9c6d5;
+  border-radius: 10px;
+  background: #fafcff;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.2s ease;
+}
+
+.file-upload-area:hover {
+  border-color: #55cda9;
+  background: #f5fffb;
+}
+
+.file-upload-area input {
+  display: none;
+}
+
+.file-upload-area.upload-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-icon {
+  color: #35b990;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.file-upload-area strong {
+  color: #26364b;
+  font-size: 13px;
+}
+
+.file-upload-area small {
+  color: #8993a3;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   SELECTED FILES
+========================================= */
+
+.selected-files {
+  margin-top: 14px;
+}
+
+.selected-file {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  margin-bottom: 8px;
+  border: 1px solid #e5eaf0;
+  border-radius: 8px;
+}
+
+.file-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.file-icon {
+  font-size: 20px;
+}
+
+.file-details strong {
+  display: block;
+  max-width: 350px;
+  overflow: hidden;
+  color: #26364b;
+  font-size: 12px;
+  text-overflow: ellipsis;
+}
+
+.file-details small {
+  display: block;
+  margin-top: 4px;
+  color: #8993a3;
+  font-size: 10px;
+}
+
+.remove-file {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #d65c5c;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.remove-file:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   UPLOAD ERRORS
+========================================= */
+
+.upload-error {
+  margin-top: 12px;
+  padding: 11px 13px;
+  border: 1px solid #f1cccc;
+  border-radius: 7px;
+  background: #fff3f3;
+  color: #bf4545;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   OPTIONAL NOTE
+========================================= */
+
+.note-label {
+  margin-top: 22px;
+}
+
+.upload-section textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #dfe5ed;
+  border-radius: 8px;
+  outline: none;
+  resize: vertical;
+  color: #26364b;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.upload-section textarea:focus {
+  border-color: #55cda9;
+}
+
+.upload-section textarea:disabled {
+  background: #f3f4f8;
+  cursor: not-allowed;
+}
+
+.upload-section textarea::placeholder {
+  color: #a1aab7;
+}
+
+
+/* =========================================
+   UPLOAD PROGRESS
+========================================= */
+
+.progress-section {
+  margin-top: 20px;
+}
+
+.progress-heading {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  color: #596477;
+  font-size: 12px;
+}
+
+.progress-heading strong {
+  color: #27845f;
+}
+
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e8edf2;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background: #55cda9;
+  transition: width 0.2s ease;
+}
+
+.progress-section > small {
+  display: block;
+  margin-top: 8px;
+  color: #8993a3;
+  font-size: 10px;
+}
+
+
+/* =========================================
+   MODAL FOOTER
+========================================= */
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0f4;
+}
+
+.cancel-button,
+.submit-button {
+  padding: 10px 17px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cancel-button {
+  border: 1px solid #dfe5ed;
+  background: #fff;
+  color: #596477;
+}
+
+.cancel-button:hover:not(:disabled) {
+  background: #f3f4f8;
+}
+
+.submit-button {
+  border: none;
+  background: #55cda9;
+  color: #073d32;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #3dbd98;
+}
+
+.cancel-button:disabled,
+.submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+
+  .requests-page {
+    padding: 20px 15px;
+  }
+
+  .requests-table-container {
+    padding: 8px;
+  }
+
+  .requests-table thead th,
+  .requests-table tbody td {
+    padding: 11px 9px;
+  }
+
+  .submission-modal {
+    padding: 18px;
+  }
+
+  .modal-footer {
+    flex-wrap: wrap;
+  }
+
+  .file-details strong {
+    max-width: 220px;
+  }
+
+}
+
+
+/* Dashboard-selected request highlight */
+.highlighted-request {
+  background: #eaf7f2 !important;
+  outline: 2px solid #55c9aa;
+  outline-offset: -2px;
+}
+
+.highlighted-request td {
+  background: #eaf7f2;
+}
+
+.highlighted-request .request-title {
+  color: #13765e;
+  font-weight: 700;
+}
+

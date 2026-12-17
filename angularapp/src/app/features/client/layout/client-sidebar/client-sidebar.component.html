@@ -1,0 +1,28 @@
+<aside class="client-sidebar">
+
+  <app-portal-brand homeRoute="/client/dashboard"></app-portal-brand>
+
+  <nav aria-label="Client navigation">
+    <a
+      *ngFor="let item of navigation"
+      [routerLink]="item.route"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <span>{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-user">
+    <strong>{{ clientName }}</strong>
+    <span>{{ businessName }}</span>
+
+    <button
+      type="button"
+      class="signout"
+      (click)="signOut()">
+      Sign out
+    </button>
+  </div>
+
+</aside>

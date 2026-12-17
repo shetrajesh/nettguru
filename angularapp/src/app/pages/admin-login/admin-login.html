@@ -1,12 +1,9 @@
 
 <div class="login-page">
+
   <header class="login-header">
     <div class="header-content">
-      <a routerLink="/home" class="brand">
-        <span class="brand-logo">N</span>
-        <span class="brand-name">Nett<span>Guru</span></span>
-      </a>
-
+      <app-portal-brand homeRoute="/home"></app-portal-brand>
       <a routerLink="/home" class="back-home">← Back to home</a>
     </div>
   </header>
@@ -14,13 +11,21 @@
   <main class="login-main">
     <section class="login-card">
 
-      <ng-container *ngIf="currentView === 'login'; else forgotPassword">
+      <!-- LOGIN VIEW -->
+      <ng-container *ngIf="currentView === 'login'">
+
         <h1>Login</h1>
+
         <p class="login-subtitle">
           Sign in to your NettGuru account.
         </p>
 
+        <p *ngIf="resetSuccessMessage" class="success-message" role="status">
+          {{ resetSuccessMessage }}
+        </p>
+
         <form (ngSubmit)="login()">
+
           <div class="form-group">
             <label for="username">User ID</label>
             <input
@@ -53,7 +58,7 @@
               <button
                 type="button"
                 class="show-password"
-                (click)="showPassword = !showPassword">
+                (click)="togglePassword()">
                 {{ showPassword ? 'Hide' : 'Show' }}
               </button>
             </div>
@@ -69,6 +74,7 @@
             [disabled]="isLoading">
             {{ isLoading ? 'Signing in...' : 'Sign in' }}
           </button>
+
         </form>
 
         <button
@@ -77,17 +83,104 @@
           (click)="showForgotPassword()">
           Forgot password?
         </button>
+
       </ng-container>
 
-      <ng-template #forgotPassword>
+      <!-- LOGIN OTP VIEW -->
+      <ng-container *ngIf="currentView === 'otp'">
+
+        <h1>Verify your login</h1>
+
+        <p class="login-subtitle">
+          Second Step Verification is enabled on your account.
+          Enter the six-digit verification code sent to your
+          registered email address.
+        </p>
+
+        <form (ngSubmit)="verifyOtp()">
+
+          <div class="form-group">
+            <label for="login-otp">Verification code</label>
+
+            <input
+              id="login-otp"
+              type="text"
+              name="otp"
+              [(ngModel)]="otp"
+              maxlength="6"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="Enter 6-digit code"
+              pattern="[0-9]{6}"
+              required
+            />
+          </div>
+
+          <div class="remember-device-option">
+            <label for="rememberDevice">
+
+              <input
+                id="rememberDevice"
+                type="checkbox"
+                name="rememberDevice"
+                [(ngModel)]="rememberDevice"
+              />
+
+              <span>
+                <strong>Remember this device for 30 days</strong>
+                <small>
+                  You won't need an email verification code
+                  on this device during that period.
+                </small>
+              </span>
+
+            </label>
+          </div>
+
+          <p *ngIf="otpMessage" class="otp-message" role="alert">
+            {{ otpMessage }}
+          </p>
+
+          <button
+            type="submit"
+            class="sign-in-button"
+            [disabled]="isLoading">
+            {{ isLoading ? 'Verifying...' : 'Verify and sign in' }}
+          </button>
+
+        </form>
+
+        <button
+          type="button"
+          class="text-link forgot-link"
+          (click)="resendOtp()"
+          [disabled]="isResendingOtp || isLoading">
+          {{ isResendingOtp ? 'Sending...' : 'Resend verification code' }}
+        </button>
+
+        <button
+          type="button"
+          class="text-link back-login-link"
+          (click)="backToLogin()">
+          Back to login
+        </button>
+
+      </ng-container>
+
+      <!-- FORGOT PASSWORD - EMAIL VIEW -->
+      <ng-container *ngIf="currentView === 'forgot'">
+
         <h1>Forgot password?</h1>
+
         <p class="login-subtitle">
           Enter your email address to get help recovering your account.
         </p>
 
         <form (ngSubmit)="continueForgotPassword()">
+
           <div class="form-group">
             <label for="recovery-email">Email address</label>
+
             <input
               id="recovery-email"
               type="email"
@@ -103,9 +196,13 @@
             {{ forgotMessage }}
           </p>
 
-          <button type="submit" class="sign-in-button">
-            Continue
+          <button
+            type="submit"
+            class="sign-in-button"
+            [disabled]="isForgotLoading">
+            {{ isForgotLoading ? 'Sending...' : 'Continue' }}
           </button>
+
         </form>
 
         <button
@@ -114,17 +211,166 @@
           (click)="backToLogin()">
           Back to login
         </button>
-      </ng-template>
 
+      </ng-container>
+
+      <!-- PASSWORD RESET OTP VIEW -->
+      <ng-container *ngIf="currentView === 'reset-otp'">
+
+        <h1>Verify your email</h1>
+
+        <p class="login-subtitle">
+          If an account exists with this email, a six-digit password
+          reset code has been sent to your registered email address.
+        </p>
+
+        <form (ngSubmit)="verifyResetOtp()">
+
+          <div class="form-group">
+            <label for="reset-otp">Verification code</label>
+
+            <input
+              id="reset-otp"
+              type="text"
+              name="resetOtp"
+              [(ngModel)]="resetOtp"
+              maxlength="6"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              placeholder="Enter 6-digit code"
+              pattern="[0-9]{6}"
+              required
+            />
+          </div>
+
+          <p *ngIf="resetMessage" class="otp-message" role="alert">
+            {{ resetMessage }}
+          </p>
+
+          <button
+            type="submit"
+            class="sign-in-button"
+            [disabled]="isResetLoading">
+            {{ isResetLoading ? 'Verifying...' : 'Verify code' }}
+          </button>
+
+        </form>
+
+        <button
+          type="button"
+          class="text-link forgot-link"
+          (click)="resendResetOtp()"
+          [disabled]="isResendingResetOtp || isResetLoading">
+          {{ isResendingResetOtp ? 'Sending...' : 'Resend verification code' }}
+        </button>
+
+        <button
+          type="button"
+          class="text-link back-login-link"
+          (click)="backToLogin()">
+          Back to login
+        </button>
+
+      </ng-container>
+
+      <!-- NEW PASSWORD VIEW -->
+      <ng-container *ngIf="currentView === 'reset-password'">
+
+        <h1>Create new password</h1>
+
+        <p class="login-subtitle">
+          Your email has been verified. Enter your new password below.
+        </p>
+
+        <form (ngSubmit)="submitNewPassword()">
+
+          <div class="form-group">
+            <label for="new-password">New password</label>
+
+            <div class="password-wrapper">
+              <input
+                id="new-password"
+                [type]="showNewPassword ? 'text' : 'password'"
+                name="newPassword"
+                [(ngModel)]="newPassword"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                required
+              />
+
+              <button
+                type="button"
+                class="show-password"
+                (click)="showNewPassword = !showNewPassword">
+                {{ showNewPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirm-password">Confirm new password</label>
+
+            <div class="password-wrapper">
+              <input
+                id="confirm-password"
+                [type]="showConfirmPassword ? 'text' : 'password'"
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                autocomplete="new-password"
+                minlength="8"
+                maxlength="72"
+                required
+              />
+
+              <button
+                type="button"
+                class="show-password"
+                (click)="showConfirmPassword = !showConfirmPassword">
+                {{ showConfirmPassword ? 'Hide' : 'Show' }}
+              </button>
+            </div>
+          </div>
+
+          <p class="password-hint">
+            Password must contain between 8 and 72 characters.
+          </p>
+
+          <p *ngIf="resetMessage" class="error" role="alert">
+            {{ resetMessage }}
+          </p>
+
+          <button
+            type="submit"
+            class="sign-in-button"
+            [disabled]="isResetLoading">
+            {{ isResetLoading ? 'Updating password...' : 'Reset password' }}
+          </button>
+
+        </form>
+
+        <button
+          type="button"
+          class="text-link back-login-link"
+          (click)="backToLogin()">
+          Back to login
+        </button>
+
+      </ng-container>
+
+      <!-- SUPPORT INFORMATION -->
       <div class="support-info">
+
         <p>
           Need help? Email
           <a href="mailto:info@nettguru.com">info@nettguru.com</a>
           or call
           <a href="tel:+16692872102">+1 669-287-2102</a>.
         </p>
+
       </div>
 
     </section>
   </main>
+
 </div>

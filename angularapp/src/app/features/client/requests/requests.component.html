@@ -1,0 +1,317 @@
+
+<div class="requests-page">
+
+  <div class="page-heading">
+    <h1>Requests</h1>
+    <p>Documents NettGuru has asked you to send.</p>
+  </div>
+
+  <!-- Success Message -->
+  <div class="page-success" *ngIf="successMessage">
+    <span>✓</span>
+    {{ successMessage }}
+    <button type="button" (click)="successMessage = ''">&times;</button>
+  </div>
+
+  <!-- Requests Table -->
+  <div class="requests-table-container">
+
+    <table class="requests-table">
+
+      <thead>
+        <tr>
+          <th>WHAT WE NEED</th>
+          <th>FOR</th>
+          <th>SEND BY</th>
+          <th>STATUS</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngIf="isLoading">
+          <td colspan="5" class="table-message">
+            Loading requests...
+          </td>
+        </tr>
+
+        <tr *ngIf="!isLoading && errorMessage">
+          <td colspan="5" class="table-message error-message">
+            {{ errorMessage }}
+          </td>
+        </tr>
+
+        <tr *ngIf="!isLoading && !errorMessage && requests.length === 0">
+          <td colspan="5" class="table-message">
+            No requests available.
+          </td>
+        </tr>
+
+        <tr
+          *ngFor="let request of requests"
+          [class.highlighted-request]="request.id === highlightedRequestId"
+          [attr.id]="'request-' + request.id">
+
+          <td>
+            <div class="request-title">
+              {{ request.title }}
+            </div>
+
+            <div
+              class="request-description"
+              *ngIf="request.description">
+              {{ request.description }}
+            </div>
+          </td>
+
+          <td>{{ request.reportingMonth }}</td>
+
+          <td>{{ request.dueDate | date:'MMM d, y' }}</td>
+
+          <td>
+            <span
+              class="request-status"
+              [ngClass]="{
+                'open': request.status === 'OPEN' && !request.overdue,
+                'overdue': request.status === 'OPEN' && request.overdue,
+                'submitted': request.status === 'SUBMITTED',
+                'done': request.status === 'COMPLETED'
+              }">
+
+              {{
+                request.status === 'COMPLETED'
+                  ? 'Done'
+                  : request.status === 'OPEN' && request.overdue
+                    ? 'Overdue'
+                    : request.status
+              }}
+
+            </span>
+          </td>
+
+          <td>
+            <button
+              *ngIf="request.status === 'OPEN'"
+              type="button"
+              class="send-button"
+              (click)="openSubmission(request)">
+              Send it
+            </button>
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================
+     DOCUMENT SUBMISSION MODAL
+===================================== -->
+
+<div
+  class="modal-overlay"
+  *ngIf="selectedRequest"
+  (click)="closeSubmission()">
+
+  <div
+    class="submission-modal"
+    (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="modal-header">
+
+      <div>
+        <h2>Submit documents</h2>
+        <p>Upload the documents requested by NettGuru.</p>
+      </div>
+
+      <button
+        type="button"
+        class="close-button"
+        [disabled]="isUploading"
+        (click)="closeSubmission()">
+        &times;
+      </button>
+
+    </div>
+
+
+    <!-- Request Information -->
+    <div class="request-info">
+
+      <label>REQUEST</label>
+
+      <h3>{{ selectedRequest.title }}</h3>
+
+      <p *ngIf="selectedRequest.description">
+        {{ selectedRequest.description }}
+      </p>
+
+      <span>{{ selectedRequest.reportingMonth }}</span>
+
+      <div
+        class="review-note"
+        *ngIf="selectedRequest.reviewNote">
+
+        <strong>Associate's note:</strong>
+
+        <p>{{ selectedRequest.reviewNote }}</p>
+
+      </div>
+
+    </div>
+
+
+    <!-- Upload Section -->
+    <div class="upload-section">
+
+      <label class="section-label">
+        SELECT DOCUMENTS
+      </label>
+
+      <label
+        class="file-upload-area"
+        [class.upload-disabled]="isUploading">
+
+        <span class="upload-icon">↑</span>
+
+        <strong>Click to choose files</strong>
+
+        <small>
+          PDF, JPG, PNG, CSV, XLS and XLSX
+        </small>
+
+        <small>
+          Maximum 20 files, 15 MB each
+        </small>
+
+        <input
+          type="file"
+          multiple
+          accept=".pdf,.jpg,.jpeg,.png,.csv,.xls,.xlsx"
+          [disabled]="isUploading"
+          (change)="onFilesSelected($event)">
+
+      </label>
+
+
+      <!-- Selected Files -->
+      <div
+        class="selected-files"
+        *ngIf="selectedFiles.length > 0">
+
+        <div
+          class="selected-file"
+          *ngFor="let file of selectedFiles; let i = index">
+
+          <div class="file-details">
+
+            <span class="file-icon">📄</span>
+
+            <div>
+              <strong>{{ file.name }}</strong>
+
+              <small>
+                {{ formatFileSize(file.size) }}
+              </small>
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            class="remove-file"
+            [disabled]="isUploading"
+            (click)="removeFile(i)">
+            &times;
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- Validation / Upload Error -->
+      <div
+        class="upload-error"
+        *ngIf="uploadErrorMessage">
+
+        {{ uploadErrorMessage }}
+
+      </div>
+
+
+      <!-- Optional Note -->
+      <label class="section-label note-label">
+        NOTE (OPTIONAL)
+      </label>
+
+      <textarea
+        [(ngModel)]="submissionNote"
+        [disabled]="isUploading"
+        placeholder="Add any additional information..."
+        rows="3">
+      </textarea>
+
+
+      <!-- Upload Progress -->
+      <div class="progress-section" *ngIf="isUploading">
+
+        <div class="progress-heading">
+          <span>Uploading documents...</span>
+          <strong>{{ uploadProgress }}%</strong>
+        </div>
+
+        <div class="progress-track">
+          <div
+            class="progress-fill"
+            [style.width.%]="uploadProgress">
+          </div>
+        </div>
+
+        <small>Please don't close this window while uploading.</small>
+
+      </div>
+
+    </div>
+
+
+    <!-- Footer -->
+    <div class="modal-footer">
+
+      <button
+        type="button"
+        class="cancel-button"
+        [disabled]="isUploading"
+        (click)="closeSubmission()">
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="submit-button"
+        [disabled]="selectedFiles.length === 0 || isUploading"
+        (click)="submitDocuments()">
+
+        <span *ngIf="!isUploading">
+          Submit documents
+        </span>
+
+        <span *ngIf="isUploading">
+          Uploading...
+        </span>
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

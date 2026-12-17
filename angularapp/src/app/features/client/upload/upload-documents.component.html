@@ -1,0 +1,361 @@
+
+<div class="upload-page">
+
+  <!-- SUCCESS CONFIRMATION SCREEN -->
+  <section class="confirmation-card" *ngIf="uploadComplete">
+
+    <div class="success-icon">
+      <span>✓</span>
+    </div>
+
+    <h1>Documents uploaded successfully!</h1>
+
+    <p class="confirmation-subtitle">
+      We've received your documents and they're safely stored.
+    </p>
+
+    <div class="confirmation-details">
+      <div class="confirmation-count">
+        <strong>{{ uploadedCount }}</strong>
+        <span>Documents received</span>
+      </div>
+
+      <div class="confirmation-status">
+        <span class="status-dot"></span>
+        Pending review
+      </div>
+    </div>
+
+    <div class="confirmation-progress">
+      <div class="progress-heading">
+        <strong>Upload complete</strong>
+        <span>{{ uploadProgress }}%</span>
+      </div>
+
+      <div
+        class="progress-track"
+        role="progressbar"
+        [attr.aria-valuenow]="uploadProgress"
+        aria-valuemin="0"
+        aria-valuemax="100">
+        <div
+          class="progress-fill"
+          [style.width.%]="uploadProgress">
+        </div>
+      </div>
+    </div>
+
+    <p class="confirmation-note">
+      Your documents are stored and pending review. Our team will update their
+      status as they work through them.
+    </p>
+
+    <div class="confirmation-actions">
+
+      <button
+        type="button"
+        class="secondary-action"
+        (click)="sendMoreFiles()">
+        Send more files
+      </button>
+
+      <button
+        type="button"
+        class="primary-action"
+        routerLink="/client/documents">
+        See my documents
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- UPLOAD FORM -->
+  <ng-container *ngIf="!uploadComplete">
+
+    <!-- Page Heading -->
+    <div class="upload-heading">
+      <h1>Upload documents</h1>
+      <p>Send us what we need for your books. It takes a minute.</p>
+    </div>
+
+    <section class="upload-card">
+
+      <!-- DOCUMENT DETAILS -->
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="documentType">What are you sending?</label>
+
+          <select
+            id="documentType"
+            name="documentType"
+            [(ngModel)]="selectedDocumentType"
+            [disabled]="isUploading">
+
+            <option value="" disabled>Select document type</option>
+            <option value="Bank Statement">Bank statements</option>
+            <option value="Sales Report">Sales reports</option>
+            <option value="Purchase Report">Purchase reports</option>
+            <option value="Payroll">Payroll</option>
+            <option value="Tax Document">Tax documents</option>
+            <option value="Other">Other</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reportingMonth">Which month?</label>
+
+          <select
+            id="reportingMonth"
+            name="reportingMonth"
+            [(ngModel)]="reportingMonth"
+            [disabled]="isUploading">
+
+            <option value="" disabled>Select month</option>
+
+            <option
+              *ngFor="let month of reportingMonthOptions"
+              [value]="month.value">
+              {{ month.label }}
+            </option>
+
+          </select>
+        </div>
+
+      </div>
+
+      <!-- OTHER DOCUMENT DESCRIPTION -->
+      <div
+        class="form-group"
+        *ngIf="selectedDocumentType === 'Other'">
+
+        <label for="otherDescription">Document description</label>
+
+        <input
+          id="otherDescription"
+          name="otherDescription"
+          type="text"
+          [(ngModel)]="otherDescription"
+          maxlength="255"
+          [disabled]="isUploading"
+          placeholder="Describe the document">
+
+      </div>
+
+
+      <!-- DRAG AND DROP -->
+      <div
+        class="drop-zone"
+        [class.dragging]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)">
+
+        <div class="upload-cloud-icon">↑</div>
+
+        <h3>Drag and drop your files here</h3>
+        <p>or browse from your computer</p>
+
+        <button
+          type="button"
+          class="browse-button"
+          (click)="fileInput.click()"
+          [disabled]="isUploading">
+          Choose files
+        </button>
+
+        <input
+          #fileInput
+          type="file"
+          hidden
+          multiple
+          accept=".pdf,.jpg,.jpeg,.png,.csv,.xls,.xlsx"
+          (change)="onFilesSelected($event)">
+
+        <p class="file-hint">
+          PDF, JPG, PNG, CSV or Excel · Maximum 15 MB per file · 20 files per batch
+        </p>
+
+      </div>
+
+
+      <!-- OPTIONAL NOTE -->
+      <div class="form-group note-group">
+        <label for="teamNote">Note for our team (optional)</label>
+
+        <input
+          id="teamNote"
+          name="teamNote"
+          type="text"
+          [(ngModel)]="noteForTeam"
+          maxlength="500"
+          [disabled]="isUploading"
+          placeholder="Anything we should know?">
+      </div>
+
+
+      <!-- FILE TABLE -->
+      <div class="file-section" *ngIf="fileItems.length > 0">
+
+        <div class="file-section-header">
+          <div>
+            <h3>Selected files</h3>
+            <p>Review your files before uploading.</p>
+          </div>
+
+          <span class="file-count">
+            {{ fileItems.length }} / 20
+          </span>
+        </div>
+
+        <div class="file-table-wrapper">
+
+          <table class="file-table">
+
+            <thead>
+              <tr>
+                <th>FILE</th>
+                <th>SIZE</th>
+                <th>CHECK</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let item of fileItems; let i = index">
+
+                <td>
+                  <div class="file-name-cell">
+                    <div class="file-icon">📄</div>
+
+                    <span class="file-name">
+                      {{ item.file.name }}
+                    </span>
+                  </div>
+                </td>
+
+                <td class="file-size">
+                  {{ formatFileSize(item.file.size) }}
+                </td>
+
+                <td>
+                  <div
+                    class="file-status"
+                    [class.ready]="item.status === 'Ready'"
+                    [class.rejected]="item.status === 'Not accepted'">
+
+                    <span class="status-indicator"></span>
+
+                    {{ item.status }}
+
+                  </div>
+
+                  <p
+                    class="file-error"
+                    *ngIf="item.error">
+                    {{ item.error }}
+                  </p>
+                </td>
+
+                <td>
+                  <button
+                    type="button"
+                    class="remove-button"
+                    (click)="removeFile(i)"
+                    [disabled]="isUploading"
+                    aria-label="Remove file">
+                    ×
+                  </button>
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+        <div class="file-summary">
+          <span class="ready-summary">
+            {{ readyCount }} ready
+          </span>
+
+          <span
+            class="rejected-summary"
+            *ngIf="rejectedCount > 0">
+            {{ rejectedCount }} not accepted
+          </span>
+        </div>
+
+      </div>
+
+
+      <!-- UPLOAD PROGRESS -->
+      <div class="progress-section" *ngIf="isUploading">
+
+        <div class="progress-heading">
+          <strong>Uploading your documents...</strong>
+          <span>{{ uploadProgress }}%</span>
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          [attr.aria-valuenow]="uploadProgress"
+          aria-valuemin="0"
+          aria-valuemax="100">
+
+          <div
+            class="progress-fill"
+            [style.width.%]="uploadProgress">
+          </div>
+
+        </div>
+
+        <p>Please keep this page open until the upload finishes.</p>
+
+      </div>
+
+
+      <!-- SUCCESS MESSAGE -->
+      <div class="success-message" *ngIf="successMessage">
+        {{ successMessage }}
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+
+      <!-- UPLOAD ACTIONS -->
+      <div class="upload-actions">
+
+        <div class="upload-summary" *ngIf="readyCount > 0">
+          {{ readyCount }} document(s) ready to upload
+        </div>
+
+        <button
+          type="button"
+          class="upload-submit-button"
+          (click)="uploadDocuments()"
+          [disabled]="isUploading || readyCount === 0">
+
+          {{ isUploading
+            ? 'Uploading...'
+            : 'Upload ' + readyCount + ' document(s)' }}
+
+        </button>
+
+      </div>
+
+    </section>
+
+  </ng-container>
+
+</div>
