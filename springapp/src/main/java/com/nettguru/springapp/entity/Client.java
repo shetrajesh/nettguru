@@ -1,3 +1,4 @@
+
 package com.nettguru.springapp.entity;
 
 import java.time.Instant;
@@ -12,6 +13,7 @@ import jakarta.persistence.Table;
 @Entity
 @Table(name = "clients")
 public class Client {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -55,11 +57,24 @@ public class Client {
     @Column(nullable = false)
     private boolean deleted = false;
 
+    @Column(name = "second_step_enabled", nullable = false)
+    private boolean secondStepEnabled = false;
+
+    @Column(name = "report_ready_notification", nullable = false)
+    private boolean reportReadyNotification = true;
+
+    @Column(name = "document_request_notification", nullable = false)
+    private boolean documentRequestNotification = true;
+
     private Instant dueDate;
+
     private Integer openItems = 0;
+
     private Instant lastActivity;
+
     @Column(length = 80)
     private String invitationStatus = "Pending";
+
     private Instant createdAt = Instant.now();
 
     public Client() {
@@ -209,7 +224,7 @@ public class Client {
         this.mobileNumber = mobileNumber;
     }
 
-        public boolean isDeleted() {
+    public boolean isDeleted() {
         return deleted;
     }
 
@@ -217,4 +232,27 @@ public class Client {
         this.deleted = deleted;
     }
 
+    public boolean isSecondStepEnabled() {
+        return secondStepEnabled;
+    }
+
+    public void setSecondStepEnabled(boolean secondStepEnabled) {
+        this.secondStepEnabled = secondStepEnabled;
+    }
+
+    public boolean isReportReadyNotification() {
+        return reportReadyNotification;
+    }
+
+    public void setReportReadyNotification(boolean reportReadyNotification) {
+        this.reportReadyNotification = reportReadyNotification;
+    }
+
+    public boolean isDocumentRequestNotification() {
+        return documentRequestNotification;
+    }
+
+    public void setDocumentRequestNotification(boolean documentRequestNotification) {
+        this.documentRequestNotification = documentRequestNotification;
+    }
 }

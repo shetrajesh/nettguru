@@ -3,6 +3,7 @@ package com.nettguru.springapp.config;
 
 import java.util.List;
 
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -14,6 +15,7 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
 import org.springframework.web.cors.CorsConfiguration;
@@ -45,11 +47,13 @@ public class SecurityConfig {
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration) throws Exception {
+
         return configuration.getAuthenticationManager();
     }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
+
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(
@@ -70,14 +74,32 @@ public class SecurityConfig {
         return source;
     }
 
+    // Prevent automatic servlet-container registration.
+    // The filter will run only inside the Spring Security chain.
+    @Bean
+    public FilterRegistrationBean<SecurityVersionFilter>
+            securityVersionFilterRegistration(
+                    SecurityVersionFilter securityVersionFilter) {
+
+        FilterRegistrationBean<SecurityVersionFilter> registration =
+                new FilterRegistrationBean<>();
+
+        registration.setFilter(securityVersionFilter);
+        registration.setEnabled(false);
+
+        return registration;
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
-            DaoAuthenticationProvider authenticationProvider)
+            DaoAuthenticationProvider authenticationProvider,
+            SecurityVersionFilter securityVersionFilter)
             throws Exception {
 
         http
-            .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .cors(cors -> cors
+                .configurationSource(corsConfigurationSource()))
 
             .csrf(csrf -> csrf
                 .csrfTokenRepository(
@@ -92,22 +114,34 @@ public class SecurityConfig {
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)
             )
 
+            .addFilterBefore(
+                securityVersionFilter,
+                AnonymousAuthenticationFilter.class
+            )
+
             .authorizeHttpRequests(auth -> auth
 
-                // Public CSRF token retrieval.
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/auth/csrf"
                 ).permitAll()
 
-                // Public authentication endpoints.
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/auth/login",
-                    "/api/auth/verify-otp"
+                    "/api/auth/verify-otp",
+                    "/api/auth/resend-otp"
                 ).permitAll()
 
-                // Public invitation validation and registration.
+                // Password reset endpoints
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/forgot-password",
+                    "/api/auth/resend-reset-otp",
+                    "/api/auth/verify-reset-otp",
+                    "/api/auth/reset-password"
+                ).permitAll()
+
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/invitations/validate"
@@ -119,10 +153,60 @@ public class SecurityConfig {
                     "/api/invitations/accept"
                 ).permitAll()
 
-                // Protected account and administration endpoints.
+                .requestMatchers(
+                    "/api/client/documents",
+                    "/api/client/documents/**"
+                ).hasRole("CLIENT")
+
+                .requestMatchers(
+                    "/api/associate/requests",
+                    "/api/associate/requests/**"
+                ).hasRole("ASSOCIATE")
+
+                .requestMatchers(
+                    "/api/associate/questions",
+                    "/api/associate/questions/**"
+                ).hasRole("ASSOCIATE")
+
+                .requestMatchers(
+                    "/api/client/requests",
+                    "/api/client/requests/**"
+                ).hasRole("CLIENT")
+
+                .requestMatchers(
+                    "/api/client/questions",
+                    "/api/client/questions/**"
+                ).hasRole("CLIENT")
+
+                .requestMatchers(
+                    "/api/associate/reports",
+                    "/api/associate/reports/**"
+                ).hasRole("ASSOCIATE")
+
+                .requestMatchers(
+                    "/api/reviewer/reports",
+                    "/api/reviewer/reports/**"
+                ).hasRole("REVIEWER")
+
+                .requestMatchers(
+                    "/api/client/reports",
+                    "/api/client/reports/**"
+                ).hasRole("CLIENT")
+
+                .requestMatchers(
+                    "/api/client/account",
+                    "/api/client/account/**"
+                ).hasRole("CLIENT")
+
+                .requestMatchers(
+                    "/api/client/notifications",
+                    "/api/client/notifications/**"
+                ).hasRole("CLIENT")
+
                 .requestMatchers(
                     "/api/auth/me",
                     "/api/auth/logout",
+                    "/api/auth/activity",
                     "/api/clients/**",
                     "/api/team-members/**",
                     "/api/invitations/**"

@@ -1,0 +1,154 @@
+
+<div class="report-details-page">
+
+  <!-- Back navigation -->
+  <button
+    type="button"
+    class="back-button"
+    (click)="goBack()">
+    <span>←</span> Back to reports
+  </button>
+
+  <!-- Loading -->
+  <div class="message loading-message"
+       *ngIf="isLoading"
+       role="status">
+    Loading report details...
+  </div>
+
+  <!-- Error -->
+  <div class="message error-message"
+       *ngIf="!isLoading && errorMessage"
+       role="alert">
+    <h3>Report unavailable</h3>
+    <p>{{ errorMessage }}</p>
+
+    <button type="button" (click)="goBack()">
+      Return to reports
+    </button>
+  </div>
+
+  <!-- Report details -->
+  <ng-container *ngIf="!isLoading && report">
+
+    <div class="page-heading">
+      <div>
+        <h1>{{ report.reportName }}</h1>
+        <p>{{ formatMonth(report.reportingMonth) }}</p>
+      </div>
+
+      <span class="status-badge">Ready</span>
+    </div>
+
+    <!-- PDF information card -->
+    <div class="report-card">
+
+      <div class="file-information">
+
+        <div class="pdf-icon">
+          PDF
+        </div>
+
+        <div class="file-text">
+          <h3>{{ report.originalFileName }}</h3>
+          <p>
+            {{ report.fileFormat }} document
+            <span *ngIf="report.pageCount">
+              · {{ report.pageCount }}
+              {{ report.pageCount === 1 ? 'page' : 'pages' }}
+            </span>
+            · {{ formatFileSize(report.fileSizeBytes) }}
+          </p>
+        </div>
+
+      </div>
+
+      <div class="report-description">
+        <h4>About this report</h4>
+
+        <p>
+          {{ report.description || 'No additional description was provided for this report.' }}
+        </p>
+      </div>
+
+      <div class="report-dates">
+
+        <div class="date-item">
+          <span>Ready date</span>
+          <strong>{{ formatDate(report.readyAt) }}</strong>
+        </div>
+
+        <div class="date-item">
+          <span>Available until</span>
+          <strong>{{ formatDate(report.expiresAt) }}</strong>
+        </div>
+
+      </div>
+
+      <!-- Expiry reminder -->
+      <div class="expiry-notice"
+           [class.expiring-soon]="getDaysRemaining() <= 7">
+
+        <span class="expiry-icon">ⓘ</span>
+
+        <div>
+          <strong>{{ getExpiryMessage() }}</strong>
+          <p>
+            Please download and save a copy before this report expires.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Download action -->
+      <div class="download-section">
+
+        <button
+          type="button"
+          class="download-button"
+          (click)="downloadReport()"
+          [disabled]="isDownloading">
+
+          <span *ngIf="!isDownloading">↓</span>
+
+          {{ isDownloading
+              ? 'Downloading report...'
+              : 'Download report' }}
+
+        </button>
+
+        <p>
+          Your report is available as a PDF document.
+        </p>
+
+      </div>
+
+      <div class="message error-message action-error"
+           *ngIf="actionMessage"
+           role="alert">
+        {{ actionMessage }}
+      </div>
+
+    </div>
+
+    <!-- Questions assistance -->
+    <div class="help-card">
+
+      <div>
+        <h3>Have questions about this report?</h3>
+
+        <p>
+          If you need clarification or assistance,
+          our team is here to help.
+        </p>
+      </div>
+
+      <a routerLink="/client/questions">
+        Ask us a question →
+      </a>
+
+    </div>
+
+  </ng-container>
+
+</div>

@@ -1,0 +1,158 @@
+
+<div class="client-layout">
+
+  <!-- Sidebar -->
+  <app-client-sidebar
+    [clientName]="clientName"
+    [businessName]="businessName">
+  </app-client-sidebar>
+
+  <!-- Main Content -->
+  <div class="client-main">
+
+    <!-- Top Header -->
+    <header class="client-topbar">
+
+      <div class="topbar-business">
+        {{ businessName }}
+      </div>
+
+      <div class="topbar-actions">
+
+        <!-- Notifications -->
+        <div class="notification-wrapper">
+
+          <button
+            type="button"
+            class="notification-button"
+            aria-label="Notifications"
+            [attr.aria-expanded]="showNotifications"
+            (click)="toggleNotifications()">
+
+            <span class="notification-icon">&#128276;</span>
+
+            <span
+              class="notification-count"
+              *ngIf="notificationCount > 0">
+              {{ notificationCount }}
+            </span>
+
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div
+            class="notification-dropdown"
+            *ngIf="showNotifications">
+
+            <div class="notification-header">
+              <h3>Notifications</h3>
+              <span>{{ notificationCount }} unread</span>
+            </div>
+
+            <!-- Loading -->
+            <div
+              class="notification-empty"
+              *ngIf="notificationsLoading && notifications.length === 0">
+
+              <p>Loading notifications...</p>
+
+            </div>
+
+            <!-- Error -->
+            <div
+              class="notification-empty"
+              *ngIf="notificationError && notifications.length === 0">
+
+              <p>Unable to load notifications.</p>
+
+              <span>Please try opening the notifications again.</span>
+
+            </div>
+
+            <!-- Empty State -->
+            <div
+              class="notification-empty"
+              *ngIf="
+                !notificationsLoading &&
+                !notificationError &&
+                notifications.length === 0">
+
+              <div class="notification-empty-icon">
+                &#128276;
+              </div>
+
+              <p>You're all caught up!</p>
+
+              <span>
+                You don't have any notifications.
+              </span>
+
+            </div>
+
+            <!-- Notification List -->
+            <div
+              class="notification-list"
+              *ngIf="notifications.length > 0">
+
+              <div
+                class="notification-item"
+                *ngFor="let notification of notifications"
+                [class.unread]="!notification.read"
+                role="button"
+                tabindex="0"
+                (click)="onNotificationClick(notification)"
+                (keydown.enter)="onNotificationClick(notification)"
+                (keydown.space)="onNotificationClick(notification); $event.preventDefault()">
+
+                <div class="notification-item-content">
+
+                  <div class="notification-item-heading">
+
+                    <strong>{{ notification.title }}</strong>
+
+                    <span
+                      class="notification-unread-dot"
+                      *ngIf="!notification.read">
+                    </span>
+
+                  </div>
+
+                  <p>{{ notification.message }}</p>
+
+                  <span class="notification-date">
+                    {{ notification.createdAt | date:'medium' }}
+                  </span>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Client Profile -->
+        <div class="topbar-profile">
+
+          <div class="topbar-avatar">
+            {{ clientName ? clientName.charAt(0).toUpperCase() : 'C' }}
+          </div>
+
+          <span>{{ clientName || 'Client' }}</span>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- Page Content -->
+    <main class="client-page-content">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+</div>

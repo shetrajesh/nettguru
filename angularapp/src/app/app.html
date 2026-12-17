@@ -1,1 +1,55 @@
+
 <router-outlet></router-outlet>
+
+@if (inactivity.warningVisible()) {
+  <div class="inactivity-overlay">
+    <div
+      class="inactivity-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="inactivity-title"
+      aria-describedby="inactivity-description"
+    >
+      <div class="inactivity-icon">
+        <span>⏱</span>
+      </div>
+
+      <h2 id="inactivity-title">Are you still there?</h2>
+
+      <p id="inactivity-description">
+        You've been inactive for 30 minutes.
+        For your security, you'll be automatically logged out
+        unless you choose to stay logged in.
+      </p>
+
+      <div class="inactivity-countdown">
+        <span class="countdown-number">
+          {{ inactivity.remainingSeconds() }}
+        </span>
+        <span class="countdown-label">seconds remaining</span>
+      </div>
+
+      <div class="inactivity-actions">
+        <button
+          type="button"
+          class="stay-logged-in-button"
+          (click)="stayLoggedIn()"
+        >
+          Stay Logged In
+        </button>
+
+        <button
+          type="button"
+          class="logout-button"
+          (click)="logout()"
+        >
+          Log Out
+        </button>
+      </div>
+
+      <p class="inactivity-security-note">
+        Your session is protected by NettGuru security.
+      </p>
+    </div>
+  </div>
+}

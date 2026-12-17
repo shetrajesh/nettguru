@@ -1,0 +1,121 @@
+
+<div class="reports-page">
+
+  <div class="page-heading">
+    <h1>My reports</h1>
+    <p>Your Finished Reports</p>
+  </div>
+
+  <!-- Download action message -->
+  <div class="message error-message"
+       role="alert"
+       *ngIf="actionMessage">
+    {{ actionMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div class="message loading-message"
+       *ngIf="isLoading"
+       role="status">
+    Loading your reports...
+  </div>
+
+  <!-- Error -->
+  <div class="message error-message"
+       *ngIf="!isLoading && errorMessage">
+    {{ errorMessage }}
+    <button type="button" (click)="loadReports()">
+      Try again
+    </button>
+  </div>
+
+  <!-- Reports table -->
+  <div class="table-container"
+       *ngIf="!isLoading && !errorMessage && reports.length > 0">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Report</th>
+          <th>Month</th>
+          <th>Ready date</th>
+          <th>Visible until</th>
+          <th>Availability</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let report of reports">
+
+          <td class="report-name">
+            <div class="report-file">
+              <span class="pdf-icon">PDF</span>
+              <div>
+                <strong>{{ report.reportName }}</strong>
+                <small>{{ report.originalFileName }}</small>
+              </div>
+            </div>
+          </td>
+
+          <td>{{ formatMonth(report.reportingMonth) }}</td>
+
+          <td>{{ formatDate(report.readyAt) }}</td>
+
+          <td>{{ formatDate(report.expiresAt) }}</td>
+
+          <td>
+            <span class="expiry-message"
+                  [class.expiring-soon]="getDaysRemaining(report.expiresAt) <= 7">
+              {{ getExpiryMessage(report.expiresAt) }}
+            </span>
+          </td>
+
+          <td class="action-cell">
+            <button
+              type="button"
+              class="text-button"
+              (click)="viewReport(report)">
+              View
+            </button>
+
+            <button
+              type="button"
+              class="text-button download-button"
+              (click)="downloadReport(report)"
+              [disabled]="downloadingReportId !== null">
+              {{ downloadingReportId === report.id
+                  ? 'Downloading...'
+                  : 'Download' }}
+            </button>
+          </td>
+
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state"
+       *ngIf="!isLoading && !errorMessage && reports.length === 0">
+
+    <div class="empty-icon">📊</div>
+
+    <h3>No reports available yet</h3>
+
+    <p>
+      Your reports will appear here once your team has completed
+      the review and approved them.
+    </p>
+
+    <button
+      type="button"
+      class="questions-button"
+      routerLink="/client/questions">
+      Ask us a question
+    </button>
+
+  </div>
+
+</div>

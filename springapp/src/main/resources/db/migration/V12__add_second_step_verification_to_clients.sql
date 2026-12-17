@@ -1,0 +1,2 @@
+ALTER TABLE clients
+ADD COLUMN second_step_enabled BOOLEAN NOT NULL DEFAULT FALSE;

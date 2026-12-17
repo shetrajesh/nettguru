@@ -1,0 +1,162 @@
+
+<div class="second-step-page">
+
+  <div class="page-heading">
+    <span class="eyebrow">CLIENT · ACCOUNT SECURITY</span>
+    <h1>Second-step verification</h1>
+    <p>Add an extra layer of security to your NettGuru account.</p>
+  </div>
+
+  <!-- Loading -->
+  <div class="message loading-message" *ngIf="isLoading">
+    Loading your verification settings...
+  </div>
+
+  <!-- Success -->
+  <div
+    class="message success-message"
+    *ngIf="successMessage"
+    role="status">
+    {{ successMessage }}
+  </div>
+
+  <!-- Error -->
+  <div
+    class="message error-message"
+    *ngIf="errorMessage"
+    role="alert">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Security settings -->
+  <section class="settings-card" *ngIf="!isLoading">
+
+    <div class="security-icon">🔐</div>
+
+    <h2>Protect your account</h2>
+
+    <p class="description">
+      When enabled, you'll need to enter a verification code
+      sent to your registered email address after entering
+      your password during login.
+    </p>
+
+    <!-- Current status -->
+    <div class="status-row">
+      <span>Current status</span>
+
+      <span
+        class="status"
+        [class.status-enabled]="secondStepEnabled"
+        [class.status-disabled]="!secondStepEnabled">
+
+        {{ secondStepEnabled ? 'Enabled' : 'Disabled' }}
+
+      </span>
+    </div>
+
+    <!-- Enable / Disable actions -->
+    <div class="action-buttons" *ngIf="!otpRequested">
+
+      <button
+        type="button"
+        class="primary-button"
+        *ngIf="!secondStepEnabled"
+        (click)="requestOtp('ENABLE')"
+        [disabled]="isSendingOtp">
+
+        {{ isSendingOtp ? 'Sending code...' : 'Enable verification' }}
+
+      </button>
+
+      <button
+        type="button"
+        class="danger-button"
+        *ngIf="secondStepEnabled"
+        (click)="requestOtp('DISABLE')"
+        [disabled]="isSendingOtp">
+
+        {{ isSendingOtp ? 'Sending code...' : 'Disable verification' }}
+
+      </button>
+
+    </div>
+
+    <!-- OTP verification -->
+    <div class="otp-section" *ngIf="otpRequested">
+
+      <h3>Verify your email address</h3>
+
+      <p class="description">
+        We've sent a six-digit verification code to your
+        registered email address. Enter the code below to
+        confirm your request to
+        {{ selectedAction === 'ENABLE' ? 'enable' : 'disable' }}
+        second-step verification.
+      </p>
+
+      <div class="form-group">
+        <label for="otp">Verification code</label>
+
+        <input
+          id="otp"
+          type="text"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          maxlength="6"
+          [(ngModel)]="otp"
+          placeholder="Enter 6-digit code">
+      </div>
+
+      <div class="otp-actions">
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="verifyOtp()"
+          [disabled]="isVerifyingOtp || isSendingOtp">
+
+          {{ isVerifyingOtp ? 'Verifying...' : 'Verify and continue' }}
+
+        </button>
+
+        <button
+          type="button"
+          class="secondary-button"
+          (click)="cancelVerification()"
+          [disabled]="isVerifyingOtp">
+
+          Cancel
+
+        </button>
+
+      </div>
+
+      <button
+        type="button"
+        class="resend-button"
+        (click)="requestOtp(selectedAction!)"
+        [disabled]="isSendingOtp || isVerifyingOtp">
+
+        {{ isSendingOtp ? 'Sending...' : 'Resend verification code' }}
+
+      </button>
+
+    </div>
+
+    <p class="security-note" *ngIf="!otpRequested">
+      You can change this setting whenever you want. Email verification
+      is required for every change.
+    </p>
+
+  </section>
+
+  <!-- Back -->
+  <button
+    type="button"
+    class="back-button"
+    (click)="goBack()">
+    ← Back to Account
+  </button>
+
+</div>

@@ -42,6 +42,19 @@ export interface InvitationOtpResponse {
   verified?: boolean;
 }
 
+// Client notifications
+export interface ClientNotification {
+  id: number;
+  notificationType: string;
+  title: string;
+  message: string;
+  referenceType: string | null;
+  referenceId: number | null;
+  read: boolean;
+  createdAt: string;
+  readAt: string | null;
+}
+
 @Injectable({ providedIn: 'root' })
 export class PortalApiService {
   private readonly baseUrl = 'http://localhost:8080/api';
@@ -165,6 +178,35 @@ export class PortalApiService {
     return this.http.post<InvitationRegistrationResponse>(
       `${this.baseUrl}/invitations/register`,
       request,
+      { withCredentials: true }
+    );
+  }
+
+  // =========================================================
+  // CLIENT NOTIFICATIONS
+  // =========================================================
+
+  // Retrieve all notifications for the logged-in client.
+  getClientNotifications(): Observable<ClientNotification[]> {
+    return this.http.get<ClientNotification[]>(
+      `${this.baseUrl}/client/notifications`,
+      { withCredentials: true }
+    );
+  }
+
+  // Retrieve the unread notification count.
+  getUnreadNotificationCount(): Observable<number> {
+    return this.http.get<number>(
+      `${this.baseUrl}/client/notifications/unread-count`,
+      { withCredentials: true }
+    );
+  }
+
+  // Mark a notification as read.
+  markNotificationAsRead(id: number): Observable<ClientNotification> {
+    return this.http.patch<ClientNotification>(
+      `${this.baseUrl}/client/notifications/${id}/read`,
+      null,
       { withCredentials: true }
     );
   }

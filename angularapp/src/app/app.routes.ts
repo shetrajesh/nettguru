@@ -1,3 +1,4 @@
+
 import { Routes } from '@angular/router';
 
 import { HomeComponent } from './pages/home/home.component';
@@ -12,8 +13,25 @@ import { EditTeamComponent } from './pages/edit-team/edit-team.component';
 import { authGuard } from './guards/auth-guard';
 import { AcceptInvitationComponent } from './pages/accept-invitation/accept-invitation.component';
 import { TeamDashboardComponent } from './pages/team-dashboard/team-dashboard.component';
-import { ClientDashboardComponent} from './pages/client-dashboard/client-dashboard.component';
+
+import { ClientDashboardComponent } from './features/client/dashboard/client-dashboard.component';
+import { ClientLayoutComponent } from './features/client/layout/client-layout/client-layout.component';
+import { UploadDocumentsComponent } from './features/client/upload/upload-documents.component';
+import { DocumentsComponent } from './features/client/documents/documents.component';
+import { RequestsComponent } from './features/client/requests/requests.component';
+import { QuestionsComponent } from './features/client/questions/questions.component';
+import { ReportsComponent } from './features/client/reports/reports.component';
+import { ReportDetailsComponent } from './features/client/reports/report-details/report-details.component';
+import { AccountComponent } from './features/client/account/account.component';
+import { ChangePasswordComponent } from './features/client/account/change-password/change-password.component';
+import { SecondStepComponent } from './features/client/account/second-step/second-step.component';
+import { RememberedDevicesComponent } from './features/client/account/remember-devices/remember-devices.component';
+
+import { AssociateDashboard } from './features/associate/dashboard/associate-dashboard.component';
+import { ReviewerDashboardComponent } from './features/reviewer/dashboard/reviewer-dashboard.component';
+
 export const routes: Routes = [
+
   // Public website
   {
     path: '',
@@ -30,7 +48,7 @@ export const routes: Routes = [
     pathMatch: 'full'
   },
 
-  // Public admin login
+  // Public login
   {
     path: 'admin-login',
     component: AdminLoginComponent
@@ -64,40 +82,110 @@ export const routes: Routes = [
     component: DashboardComponent,
     pathMatch: 'full',
     canActivate: [authGuard],
-    data : { role:'ADMIN'}
+    data: { role: 'ADMIN' }
   },
-  
   {
     path: 'admin/clients/edit/:id',
     component: EditClientComponent,
     canActivate: [authGuard]
   },
-
   {
-  path: 'accept-invitation',
-  component: AcceptInvitationComponent
+    path: 'admin/team/edit/:id',
+    component: EditTeamComponent,
+    canActivate: [authGuard]
   },
 
+  // Invitation acceptance
   {
-  path: 'admin/team/edit/:id',
-  component: EditTeamComponent,
-  canActivate: [authGuard]
-},
+    path: 'accept-invitation',
+    component: AcceptInvitationComponent
+  },
 
-{
-  path: 'team/dashboard',
-  component: TeamDashboardComponent,
-  canActivate: [authGuard],
-  pathMatch: 'full',
-  data : { role:'TEAM'}
-},
-{
-  path: 'client/dashboard',
-  component: ClientDashboardComponent,
-  canActivate: [authGuard],
-  pathMatch: 'full',
-  data : { role:'CLIENT'}
-},
+  // Team Dashboard
+  {
+    path: 'team/dashboard',
+    component: TeamDashboardComponent,
+    canActivate: [authGuard],
+    pathMatch: 'full',
+    data: { role: 'TEAM' }
+  },
+
+  // Associate Dashboard
+  {
+    path: 'associate/dashboard',
+    component: AssociateDashboard,
+    canActivate: [authGuard],
+    pathMatch: 'full',
+    data: { role: 'ASSOCIATE' }
+  },
+
+  // Reviewer Dashboard
+  {
+    path: 'reviewer/dashboard',
+    component: ReviewerDashboardComponent,
+    canActivate: [authGuard],
+    pathMatch: 'full',
+    data: { role: 'REVIEWER' }
+  },
+
+  // Client Portal
+  {
+    path: 'client',
+    component: ClientLayoutComponent,
+    canActivate: [authGuard],
+    data: { role: 'CLIENT' },
+    children: [
+      {
+        path: 'dashboard',
+        component: ClientDashboardComponent
+      },
+      {
+        path: 'upload',
+        component: UploadDocumentsComponent
+      },
+      {
+        path: 'documents',
+        component: DocumentsComponent
+      },
+      {
+        path: 'requests',
+        component: RequestsComponent
+      },
+      {
+        path: 'questions',
+        component: QuestionsComponent
+      },
+      {
+        path: 'reports/:id',
+        component: ReportDetailsComponent
+      },
+      {
+        path: 'reports',
+        component: ReportsComponent
+      },
+      {
+        path: 'account',
+        component: AccountComponent
+      },
+      {
+        path: 'account/change-password',
+        component: ChangePasswordComponent
+      },
+      {
+        path: 'account/second-step',
+        component: SecondStepComponent
+      },
+      {
+        path: 'account/remembered-devices',
+        component: RememberedDevicesComponent
+      },
+      {
+        path: '',
+        redirectTo: 'dashboard',
+        pathMatch: 'full'
+      }
+    ]
+  },
 
   // Unknown URLs
   {

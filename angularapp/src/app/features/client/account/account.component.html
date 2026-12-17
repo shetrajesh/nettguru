@@ -1,0 +1,186 @@
+
+<div class="account-page">
+
+  <div class="page-heading">
+    <span class="eyebrow">CLIENT · YOUR ACCOUNT</span>
+    <h1>Account</h1>
+    <p>Your details and how we contact you.</p>
+  </div>
+
+  <div class="message loading-message" *ngIf="isLoading">
+    Loading your account details...
+  </div>
+
+  <div
+    class="message success-message"
+    *ngIf="successMessage"
+    role="status">
+    {{ successMessage }}
+  </div>
+
+  <div
+    class="message error-message"
+    *ngIf="errorMessage"
+    role="alert">
+
+    {{ errorMessage }}
+
+    <button
+      type="button"
+      *ngIf="!isLoading && !email"
+      (click)="loadAccount()">
+      Try again
+    </button>
+  </div>
+
+  <div class="account-grid" *ngIf="!isLoading">
+
+    <section class="account-card details-card">
+
+      <h2>Your details</h2>
+
+      <div class="form-group">
+        <label for="fullName">Name</label>
+        <input
+          id="fullName"
+          type="text"
+          [(ngModel)]="fullName"
+          placeholder="Your full name">
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          [(ngModel)]="email"
+          disabled>
+        <small>Email address cannot be changed here.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input
+          id="phone"
+          type="tel"
+          [(ngModel)]="phone"
+          placeholder="Your phone number">
+      </div>
+
+      <button
+        type="button"
+        class="primary-button"
+        (click)="saveAccount()"
+        [disabled]="isSaving">
+
+        {{ isSaving ? 'Saving...' : 'Save' }}
+
+      </button>
+
+    </section>
+
+    <div class="right-column">
+
+      <section class="account-card security-card">
+
+        <h2>Sign-in & Security</h2>
+
+        <div class="setting-row">
+
+          <div class="setting-info">
+            <strong>Password</strong>
+            <small>Manage your account password.</small>
+          </div>
+
+          <button
+            type="button"
+            class="setting-button"
+            (click)="goToChangePassword()">
+            Change
+          </button>
+
+        </div>
+
+        <div class="setting-row">
+
+          <div class="setting-info">
+            <strong>Second Step Verification</strong>
+            <small>Protect your account with an additional login code.</small>
+          </div>
+
+          <div class="setting-action">
+
+            <span
+              class="setting-status"
+              [class.status-enabled]="secondStepEnabled"
+              [class.status-disabled]="!secondStepEnabled">
+
+              {{ secondStepEnabled ? 'ON' : 'OFF' }}
+
+            </span>
+
+            <button
+              type="button"
+              class="setting-button"
+              (click)="goToSecondStepSettings()">
+              Configure
+            </button>
+
+          </div>
+
+        </div>
+
+        <div class="setting-row">
+
+          <div class="setting-info">
+            <strong>Remembered Devices</strong>
+            <small>View and manage devices trusted by your account.</small>
+          </div>
+
+          <button
+            type="button"
+            class="setting-button"
+            (click)="goToRememberedDevices()">
+            Manage
+          </button>
+
+        </div>
+
+      </section>
+
+      <section class="account-card">
+
+        <h2>Emails</h2>
+
+        <label class="checkbox-row">
+          <input
+            type="checkbox"
+            [(ngModel)]="reportReadyNotification">
+
+          <span>Tell me when a report is ready</span>
+        </label>
+
+        <label class="checkbox-row">
+          <input
+            type="checkbox"
+            [(ngModel)]="documentRequestNotification">
+
+          <span>Tell me when NettGuru needs a document</span>
+        </label>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="saveAccount()"
+          [disabled]="isSaving">
+
+          {{ isSaving ? 'Saving...' : 'Save Preferences' }}
+
+        </button>
+
+      </section>
+
+    </div>
+  </div>
+
+</div>

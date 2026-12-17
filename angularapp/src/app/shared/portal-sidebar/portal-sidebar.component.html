@@ -1,10 +1,7 @@
-<aside class="sidebar">
-  <a class="brand" routerLink="/admin/clients">
-    <span class="brand-mark">N</span>
-    <span>NettGuru Office</span>
-  </a>
 
-  
+<aside class="sidebar">
+  <app-portal-brand homeRoute="/admin/clients"></app-portal-brand>
+
   <nav aria-label="Main navigation">
     <a
       *ngFor="let item of navigation"
@@ -17,10 +14,11 @@
     </a>
   </nav>
 
-
   <div class="sidebar-user">
     <strong>Administrator</strong>
     <span>Portal account</span>
-    <button type="button" class="signout" (click)="signOut()">Sign out</button>
+    <button type="button" class="signout" (click)="signOut()">
+      Sign out
+    </button>
   </div>
 </aside>

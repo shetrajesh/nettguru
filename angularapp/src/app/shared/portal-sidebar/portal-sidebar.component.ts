@@ -3,11 +3,12 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { PortalBrandComponent } from '../portal-brand/portal-brand.component';
 
 @Component({
   selector: 'app-portal-sidebar',
   standalone: true,
-  imports: [CommonModule, RouterLink, RouterLinkActive],
+  imports: [CommonModule, RouterLink, RouterLinkActive, PortalBrandComponent],
   templateUrl: './portal-sidebar.component.html',
   styleUrl: './portal-sidebar.component.css'
 })

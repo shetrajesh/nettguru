@@ -1,0 +1,223 @@
+
+<div class="remembered-devices-page">
+
+  <!-- Page Header -->
+  <div class="page-heading">
+
+    <button
+      type="button"
+      class="back-button"
+      (click)="goBackToAccount()">
+
+      ← Back to Account
+
+    </button>
+
+    <span class="eyebrow">CLIENT · ACCOUNT SECURITY</span>
+
+    <div class="heading-row">
+      <div>
+        <h1>Remembered Devices</h1>
+        <p>
+          Manage the devices you trust to sign in without an email
+          verification code for 30 days.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="forget-all-button"
+        (click)="revokeAllDevices()"
+        [disabled]="
+          rememberedDevices.length === 0 ||
+          isRevokingAll ||
+          revokingDeviceId !== null
+        ">
+
+        {{ isRevokingAll ? 'Revoking...' : 'Forget all devices' }}
+
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Success Message -->
+  <div
+    class="message success-message"
+    *ngIf="successMessage"
+    role="status">
+
+    {{ successMessage }}
+
+  </div>
+
+  <!-- Error Message -->
+  <div
+    class="message error-message"
+    *ngIf="errorMessage"
+    role="alert">
+
+    {{ errorMessage }}
+
+    <button
+      type="button"
+      *ngIf="!isLoading"
+      (click)="loadRememberedDevices()">
+
+      Try again
+
+    </button>
+
+  </div>
+
+  <!-- Information Card -->
+  <section class="information-card">
+
+    <div class="info-icon">i</div>
+
+    <div>
+      <strong>About remembered devices</strong>
+
+      <p>
+        When you remember a device during login, you won't need
+        another email verification code on that device for 30 days.
+        You will still need your password to sign in.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- Loading -->
+  <div
+    class="loading-state"
+    *ngIf="isLoading">
+
+    Loading your remembered devices...
+
+  </div>
+
+  <!-- Empty State -->
+  <section
+    class="empty-state"
+    *ngIf="!isLoading && rememberedDevices.length === 0">
+
+    <div class="empty-icon">⌘</div>
+
+    <h2>No remembered devices</h2>
+
+    <p>
+      Devices you choose to remember during login will appear here.
+    </p>
+
+    <button
+      type="button"
+      class="back-secondary-button"
+      (click)="goBackToAccount()">
+
+      Back to Account
+
+    </button>
+
+  </section>
+
+  <!-- Device List -->
+  <section
+    class="devices-section"
+    *ngIf="!isLoading && rememberedDevices.length > 0">
+
+    <div class="devices-section-heading">
+
+      <div>
+        <h2>Your devices</h2>
+        <p>
+          {{ rememberedDevices.length }}
+          {{ rememberedDevices.length === 1 ? 'device' : 'devices' }}
+          remembered
+        </p>
+      </div>
+
+    </div>
+
+    <div class="device-list">
+
+      <article
+        class="device-card"
+        *ngFor="let device of rememberedDevices">
+
+        <div class="device-icon">
+          <span>▣</span>
+        </div>
+
+        <div class="device-details">
+
+          <h3>
+            {{ device.deviceName || 'Unknown device' }}
+          </h3>
+
+          <p class="device-platform">
+
+            {{ device.browser || 'Unknown browser' }}
+
+            <span *ngIf="device.operatingSystem">
+              · {{ device.operatingSystem }}
+            </span>
+
+          </p>
+
+          <div class="device-dates">
+
+            <span>
+              Added:
+              {{ device.createdAt | date:'mediumDate' }}
+            </span>
+
+            <span>
+              Last used:
+              {{
+                device.lastUsedAt
+                  ? (device.lastUsedAt | date:'medium')
+                  : 'Not available'
+              }}
+            </span>
+
+            <span>
+              Expires:
+              {{ device.expiresAt | date:'mediumDate' }}
+            </span>
+
+          </div>
+
+        </div>
+
+        <div class="device-actions">
+
+          <span class="trusted-badge">
+            Trusted
+          </span>
+
+          <button
+            type="button"
+            class="revoke-button"
+            (click)="revokeDevice(device)"
+            [disabled]="
+              revokingDeviceId !== null ||
+              isRevokingAll
+            ">
+
+            {{
+              revokingDeviceId === device.id
+                ? 'Revoking...'
+                : 'Revoke'
+            }}
+
+          </button>
+
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+</div>
